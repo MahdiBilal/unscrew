@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Jarvis</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#05090d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Jarvis">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app" data-state="idle">
+  <header>
+    <div class="brand">
+      <span class="dot"></span>
+      <span id="name">JARVIS</span>
+    </div>
+    <div id="status" aria-live="polite">Standing by</div>
+    <div class="hbtns">
+      <button id="newBtn" class="icon" aria-label="New conversation" title="New conversation">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button id="setBtn" class="icon" aria-label="Settings" title="Settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="log" aria-live="polite">
+    <section id="home">
+      <p class="eyebrow">Today's missions</p>
+      <div id="tiles"></div>
+      <button id="runAll" class="wide">Run the morning briefing</button>
+      <p class="hint">Tap the ring and speak, or type below.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div id="heard" hidden></div>
+    <div class="dock">
+      <form id="form" autocomplete="off">
+        <input id="text" type="text" inputmode="text" enterkeyhint="send" placeholder="Ask anything…" aria-label="Message">
+      </form>
+      <button id="orb" aria-label="Talk">
+        <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+        <span class="core"></span>
+      </button>
+      <button id="muteBtn" class="icon" aria-label="Toggle voice replies" title="Voice replies">
+        <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="waves" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="slash" d="M17 9l5 6M22 9l-5 6"/></svg>
+      </button>
+    </div>
+  </footer>
+</div>
+
+<dialog id="settings">
+  <form method="dialog" id="setForm">
+    <h2>Settings</h2>
+    <label>Claude API key
+      <input id="sKey" type="password" placeholder="sk-ant-…" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <small>Stored only in this browser on this device and sent only to api.anthropic.com. Create one at platform.claude.com and set a monthly spend limit there.</small>
+    </label>
+    <label>Assistant name <input id="sName" type="text" maxlength="20"></label>
+    <label>Your region (for events and leads) <input id="sRegion" type="text"></label>
+    <label>About you and your work
+      <textarea id="sAbout" rows="3"></textarea>
+    </label>
+    <label>Model
+      <select id="sModel">
+        <option value="claude-opus-5-5">Claude Opus 5.5 — best quality</option>
+        <option value="claude-sonnet-5-5">Claude Sonnet 5.5 — faster, about half the cost</option>
+      </select>
+    </label>
+    <label>Speech recognition language <input id="sLang" type="text" placeholder="en-US"></label>
+    <div class="row">
+      <span>Craft notebook: <b id="sNotes">0</b> lessons studied</span>
+      <button type="button" id="sClearNotes" class="ghost">Clear</button>
+    </div>
+    <div class="row">
+      <button type="button" id="sWipe" class="ghost danger">Erase everything on this device</button>
+    </div>
+    <div class="actions">
+      <button value="cancel" class="ghost">Cancel</button>
+      <button id="sSave" value="save" class="primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
